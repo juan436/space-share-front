@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { useSpaces } from "@/presentation/hooks/useSpaces";
 import { useUseCases } from "@/presentation/providers/usecases-context";
 import type { SpaceViewModel, ListingTypeValue } from "@/presentation/types/spaces";
+import { haveImagesChanged } from "@/presentation/utils/image";
 
 export type BusinessSpaceType = "office" | "commercial" | "warehouse" | "meeting_room" | "";
 
@@ -134,7 +135,7 @@ export function useBusinessSpaceForm({ onClose, listingType, initialData, spaceI
         state: formData.state,
         country: formData.country,
       },
-      images,
+      ...(spaceId && !haveImagesChanged(initialData?.images, images) ? {} : { images }),
       category: "business" as const,
       businessSpaceType: formData.spaceType || undefined,
       pricePerHour: formData.pricePerHour || undefined,

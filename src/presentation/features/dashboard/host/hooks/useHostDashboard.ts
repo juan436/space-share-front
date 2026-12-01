@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback } from "react";
 import { useSpaces } from "@/presentation/hooks/useSpaces";
 import { toErrorMessage } from "@/presentation/utils/error";
+import { haveImagesChanged } from "@/presentation/utils/image";
 import {
   SpaceViewModel,
   NewSpaceFormData,
@@ -124,7 +125,9 @@ export function useHostDashboard() {
             state: data.state,
             country: data.country,
           },
-          images: data.images || [],
+          ...(haveImagesChanged(editingSpace?.id === id ? editingSpace.images : undefined, data.images || [])
+            ? { images: data.images || [] }
+            : {}),
         },
       });
       setIsEditDialogOpen(false);
