@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { differenceInDays, addMonths } from "date-fns";
+import { differenceInDays } from "date-fns";
 import { DateRange } from "react-day-picker";
 import { Space, checkSpaceAvailability, getNextAvailableDate, isDateRangeAvailable, getRemainingCapacity } from "@/core/domain/entities/Space";
-import { calculateBookingPrice, DAYS_PER_MONTH, AVAILABLE_MONTHS } from "@/core/domain/entities/Reservation";
+import { calculateBookingPrice, DAYS_PER_MONTH, AVAILABLE_MONTHS, getMonthsEndDate } from "@/core/domain/entities/Reservation";
 import { useUseCases } from "@/presentation/providers/usecases-context";
 import { toErrorMessage } from "@/presentation/utils/error";
 
@@ -27,7 +27,7 @@ export function useBookingLogic(space: Space) {
     mode === "dates" && dateRange?.from
       ? getRemainingCapacity(space, dateRange.from, dateRange.to ?? dateRange.from)
       : mode === "months"
-        ? getRemainingCapacity(space, startDate, addMonths(startDate, months))
+        ? getRemainingCapacity(space, startDate, getMonthsEndDate(startDate, months))
         : space.capacity || 1;
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export function useBookingLogic(space: Space) {
     }
     return {
       start: startDate.toISOString(),
-      end: addMonths(startDate, months).toISOString(),
+      end: getMonthsEndDate(startDate, months).toISOString(),
     };
   };
 

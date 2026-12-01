@@ -1,3 +1,5 @@
+import { getMonthsEndDate } from "./Reservation";
+
 export type SpaceType = "basement" | "attic" | "storage" | "other";
 
 export type SpaceCategory = "normal" | "business";
@@ -134,8 +136,7 @@ export function checkSpaceAvailability(
   startDate: Date,
   quantity: number
 ): boolean {
-  const end = new Date(startDate);
-  end.setMonth(startDate.getMonth() + months);
+  const end = getMonthsEndDate(startDate, months);
   const capacity = space.capacity || 1;
   const msPerDay = 86400000;
   const days = Math.round((end.getTime() - startDate.getTime()) / msPerDay);

@@ -1,11 +1,11 @@
 "use client";
 
 import { Info, CalendarIcon } from "lucide-react";
-import { format, addMonths, isSameDay } from "date-fns";
+import { format, isSameDay } from "date-fns";
 import { Calendar } from "@/presentation/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/presentation/components/ui/popover";
 import { es } from "date-fns/locale";
-import { AVAILABLE_MONTHS, DAYS_PER_MONTH } from "@/core/domain/entities/Reservation";
+import { AVAILABLE_MONTHS, DAYS_PER_MONTH, getMonthsEndDate } from "@/core/domain/entities/Reservation";
 
 interface BookingMonthGridProps {
   months: number;
@@ -115,7 +115,7 @@ export function BookingMonthGrid({
         </Popover>
         {isMonthAvailable(months) && (
           <p className="text-[11px] text-muted-foreground font-medium">
-            Termina el {format(addMonths(startDate, months), "d 'de' MMMM yyyy", { locale: es })}
+            Termina el {format(getMonthsEndDate(startDate, months), "d 'de' MMMM yyyy", { locale: es })}
           </p>
         )}
       </div>

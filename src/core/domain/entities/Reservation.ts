@@ -58,6 +58,17 @@ export const DAYS_PER_MONTH = 30;
 export const MIN_RENTAL_DAYS = 15;
 export const AVAILABLE_MONTHS = [1, 3, 6] as const;
 
+/**
+ * Último día OCUPADO de una reserva por meses. Mes = DAYS_PER_MONTH días (misma
+ * regla que el cobro y el aviso «N días seguidos»); el conteo es inclusivo, así
+ * que inicio + (30 × meses) − 1 días. Ej.: 1 dic, 1 mes → 30 dic.
+ */
+export function getMonthsEndDate(start: Date, months: number): Date {
+  const end = new Date(start);
+  end.setDate(end.getDate() + Math.round(months * DAYS_PER_MONTH) - 1);
+  return end;
+}
+
 export function calculateBookingPrice(
   pricePerMonth: number,
   months: number,
