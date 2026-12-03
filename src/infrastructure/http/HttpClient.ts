@@ -152,7 +152,16 @@ export class HttpError extends Error {
     public readonly statusText: string,
     public readonly data?: unknown
   ) {
-    super(`HTTP Error ${status}: ${statusText}`);
+    super(HttpError.buildMessage(status, statusText, data));
     this.name = "HttpError";
+  }
+
+  // El API (Nest) responde `{ message: string | string[] }`. Con HTTP/2 `statusText`
+  // llega vacío, así que sin esto el usuario veía solo «HTTP Error 400:».
+  private static buildMessage(status: number, statusText: string, data?: unknown): string {
+    const raw = data && typeof data === "object" ? (data as { message?: unknown }).message : undefined;
+    const apiMessage = Array.isArray(raw) ? raw.filter((m) => typeof m === "string").join(". ") : raw;
+    if (typeof apiMessage === "string" && apiMessage.trim()) return apiMessage;
+    return `HTTP Error ${status}${statusText ? `: ${statusText}` : ""}`;
   }
 }

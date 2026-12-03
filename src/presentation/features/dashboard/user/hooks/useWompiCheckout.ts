@@ -5,6 +5,7 @@ import { Reservation } from "@/core/domain/entities/Reservation";
 import { useUseCases } from "@/presentation/providers/usecases-context";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/presentation/hooks/use-toast";
+import { describeDecline } from "@/presentation/utils/paymentDecline";
 
 export interface CheckoutForm {
   numeroTarjeta: string;
@@ -62,7 +63,7 @@ export function useWompiCheckout(reservation: Reservation | null, onPopupOpened?
       toast(
         paymentStatus === "APPROVED"
           ? { title: "Pago aprobado", description: "Tu reservación fue confirmada." }
-          : { title: "Pago declinado", description: declineReason || "Intenta con otro método de pago." }
+          : { title: "Pago declinado", description: describeDecline(declineReason) }
       );
     } catch {
       toast({ title: "Pago procesado", description: "Verifica el estado de tu reservación." });

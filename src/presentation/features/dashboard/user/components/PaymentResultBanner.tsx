@@ -2,6 +2,7 @@
 
 import { CheckCircle2, XCircle, X } from "lucide-react";
 import { cn } from "@/presentation/utils/cn";
+import { describeDecline } from "@/presentation/utils/paymentDecline";
 
 export interface PaymentResultBannerProps {
   status: "APPROVED" | "DECLINED";
@@ -37,11 +38,7 @@ export function PaymentResultBanner({ status, reason, onDismiss }: PaymentResult
           {isApproved ? "Pago aprobado" : "Pago no aprobado"}
         </p>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          {isApproved
-            ? "Tu reservación ha sido confirmada."
-            : reason
-              ? `El banco rechazó la transacción: ${reason}.`
-              : "El pago fue rechazado. Intenta de nuevo o usa otro método de pago."}
+          {isApproved ? "Tu reservación ha sido confirmada." : describeDecline(reason)}
         </p>
       </div>
 
