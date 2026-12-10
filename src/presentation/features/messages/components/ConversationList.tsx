@@ -13,7 +13,7 @@ interface ConversationListProps {
   onOpen: (id: string) => void;
 }
 
-function formatListTime(date?: Date): string {
+export function formatListTime(date?: Date): string {
   if (!date) return "";
   if (isToday(date)) return format(date, "HH:mm");
   if (isYesterday(date)) return "Ayer";

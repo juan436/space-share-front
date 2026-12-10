@@ -4,8 +4,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Logo } from "@/presentation/components/shared/Logo";
 import { useRouter } from "next/navigation";
-import { UserCircle2, LogIn, UserPlus, LayoutDashboard, LogOut, Heart } from "lucide-react";
+import { UserCircle2, LogIn, UserPlus, LayoutDashboard, LogOut, Heart, MessageSquare } from "lucide-react";
 import { useAuth } from "@/presentation/providers/auth-context";
+import { MobileUnreadDot } from "@/presentation/features/messages/components/MobileUnreadDot";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -63,6 +64,7 @@ export function MobileHeader({ children }: { children?: ReactNode }) {
             ) : (
               <UserCircle2 className="w-5 h-5 text-primary" />
             )}
+            {isAuthenticated && user && user.role !== "admin" && <MobileUnreadDot />}
           </button>
         </DropdownMenuTrigger>
 
@@ -86,6 +88,15 @@ export function MobileHeader({ children }: { children?: ReactNode }) {
                 Panel administrativo
               </Link>
             </DropdownMenuItem>
+
+            {user.role !== "admin" && (
+              <DropdownMenuItem asChild className="rounded-lg cursor-pointer gap-2.5 px-3 py-2 text-sm">
+                <Link href={`${dashboardPath}?tab=messages`}>
+                  <MessageSquare className="w-4 h-4 text-muted-foreground" />
+                  Mensajes
+                </Link>
+              </DropdownMenuItem>
+            )}
 
             <DropdownMenuItem asChild className="rounded-lg cursor-pointer gap-2.5 px-3 py-2 text-sm">
               <Link href="/favorites">

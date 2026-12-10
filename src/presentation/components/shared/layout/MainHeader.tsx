@@ -14,6 +14,7 @@ import {
 import { useAuth } from "@/presentation/providers/auth-context";
 import { LogIn, ChevronRight, LayoutDashboard, LogOut, ChevronDown, Heart } from "lucide-react";
 import { Logo } from "@/presentation/components/shared/Logo";
+import { HeaderMessagesButton } from "@/presentation/features/messages/components/HeaderMessagesButton";
 
 const NAV_LINKS = [
   { href: "/explore", label: "Explorar Espacios" },
@@ -99,6 +100,9 @@ export function MainHeader({ activeLink, scrollCompactSlot, showCompactSlot, hid
           </nav>
 
           <div className="flex items-center gap-2 flex-shrink-0">
+            {isAuthenticated && user && user.role !== "admin" && (
+              <HeaderMessagesButton href={`${dashboardPath}?tab=messages`} />
+            )}
             {isAuthenticated && user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

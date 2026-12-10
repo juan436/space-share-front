@@ -6,9 +6,16 @@ const POLL_MS = 15000;
 export function useUnreadMessages() {
   const { getUnreadCountUseCase } = useUseCases();
   const [count, setCount] = useState(0);
+  const [unreadIds, setUnreadIds] = useState<string[]>([]);
 
   const refresh = useCallback(() => {
-    getUnreadCountUseCase.execute().then((r) => setCount(r.count)).catch(() => {});
+    getUnreadCountUseCase
+      .execute()
+      .then((r) => {
+        setCount(r.count);
+        setUnreadIds(r.conversationIds);
+      })
+      .catch(() => {});
   }, [getUnreadCountUseCase]);
 
   useEffect(() => {
@@ -17,5 +24,5 @@ export function useUnreadMessages() {
     return () => clearInterval(interval);
   }, [refresh]);
 
-  return { unreadCount: count, refreshUnreadCount: refresh };
+  return { unreadCount: count, unreadIds, refreshUnreadCount: refresh };
 }
